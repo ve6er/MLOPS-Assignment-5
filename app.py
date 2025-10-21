@@ -5,6 +5,10 @@ import pandas as pd
 app = Flask(__name__)
 model = joblib.load("models/knn_model.pkl")
 
+@app.route("/", methods=["GET"])
+def hello():
+    return jsonify({"status":"i am running yeee"})
+
 @app.route('/predict', methods=['POST'])
 def predict():
     data = request.json
