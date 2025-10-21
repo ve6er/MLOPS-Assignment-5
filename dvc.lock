@@ -1,0 +1,138 @@
+schema: '2.0'
+stages:
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw/data.csv
+      hash: md5
+      md5: bce06389286124270180cc96bf116584
+      size: 16755863
+      isexec: true
+    - path: params.yaml
+      hash: md5
+      md5: 1ce146892bd572c52556dcfaa66145f3
+      size: 406
+      isexec: true
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 124f9367972e4211e25adeb600909af5
+      size: 1101
+      isexec: true
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: ecb01e09055c40a2de33df5435169941
+      size: 3266525
+      isexec: true
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: d20e7183d96110313153e18ca1b15757
+      size: 13065087
+      isexec: true
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: b31caa2783a2fca2e225aacd46a9b20c
+      size: 120171
+      isexec: true
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: bac9204ac07e61bfe2871300887b395e
+      size: 479770
+      isexec: true
+  feature_selection:
+    cmd: python src/feature_selection.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: ecb01e09055c40a2de33df5435169941
+      size: 3266525
+      isexec: true
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: d20e7183d96110313153e18ca1b15757
+      size: 13065087
+      isexec: true
+    - path: params.yaml
+      hash: md5
+      md5: 1ce146892bd572c52556dcfaa66145f3
+      size: 406
+      isexec: true
+    - path: src/feature_selection.py
+      hash: md5
+      md5: c199a6c2bc373f0426f2bca35acb8e26
+      size: 893
+      isexec: true
+    outs:
+    - path: data/processed/X_test_selected.csv
+      hash: md5
+      md5: 8ca9286f7c8abe882bdc235af79ff576
+      size: 3425311
+      isexec: true
+    - path: data/processed/X_train_selected.csv
+      hash: md5
+      md5: 321114bd89ce909dc1d9522ee87873f5
+      size: 13700560
+      isexec: true
+  model_training:
+    cmd: python src/model_training.py
+    deps:
+    - path: data/processed/X_train_selected.csv
+      hash: md5
+      md5: 321114bd89ce909dc1d9522ee87873f5
+      size: 13700560
+      isexec: true
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: bac9204ac07e61bfe2871300887b395e
+      size: 479770
+      isexec: true
+    - path: params.yaml
+      hash: md5
+      md5: 1ce146892bd572c52556dcfaa66145f3
+      size: 406
+      isexec: true
+    - path: src/model_training.py
+      hash: md5
+      md5: 28f6b96209485fa53609c7f70d1144a4
+      size: 882
+      isexec: true
+    outs:
+    - path: models/knn_model.pkl
+      hash: md5
+      md5: 5f785306d905410f5dbd716edb8d97c3
+      size: 10881286
+      isexec: true
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/X_test_selected.csv
+      hash: md5
+      md5: 8ca9286f7c8abe882bdc235af79ff576
+      size: 3425311
+      isexec: true
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: b31caa2783a2fca2e225aacd46a9b20c
+      size: 120171
+      isexec: true
+    - path: models/knn_model.pkl
+      hash: md5
+      md5: 5f785306d905410f5dbd716edb8d97c3
+      size: 10881286
+      isexec: true
+    - path: params.yaml
+      hash: md5
+      md5: 1ce146892bd572c52556dcfaa66145f3
+      size: 406
+      isexec: true
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: a658b9f74e8a44d361b1fb8972e6199e
+      size: 923
+      isexec: true
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 2d9a28aaec95b77c07e8e065399cf636
+      size: 1034
+      isexec: true

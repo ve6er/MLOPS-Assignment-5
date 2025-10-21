@@ -1,51 +1,44 @@
 stages:
-  data_ingestion:
-    cmd: python src/data_ingestion.py
-    deps:
-      - src/data_ingestion.py
-    outs:
-      - data/raw/data.csv
-
   data_preprocessing:
     cmd: python src/data_preprocessing.py
     deps:
-      - src/data_preprocessing.py
-      - data/raw/data.csv
-      - params.yaml
+    - src/data_preprocessing.py
+    - data/raw/data.csv
+    - params.yaml
     outs:
-      - data/processed/X_train.csv
-      - data/processed/X_test.csv
-      - data/processed/y_train.csv
-      - data/processed/y_test.csv
+    - data/processed/X_train.csv
+    - data/processed/X_test.csv
+    - data/processed/y_train.csv
+    - data/processed/y_test.csv
 
   feature_selection:
     cmd: python src/feature_selection.py
     deps:
-      - src/feature_selection.py
-      - data/processed/X_train.csv
-      - data/processed/X_test.csv
-      - params.yaml
+    - src/feature_selection.py
+    - data/processed/X_train.csv
+    - data/processed/X_test.csv
+    - params.yaml
     outs:
-      - data/processed/X_train_selected.csv
-      - data/processed/X_test_selected.csv
+    - data/processed/X_train_selected.csv
+    - data/processed/X_test_selected.csv
 
   model_training:
     cmd: python src/model_training.py
     deps:
-      - src/model_training.py
-      - data/processed/X_train_selected.csv
-      - data/processed/y_train.csv
-      - params.yaml
+    - src/model_training.py
+    - data/processed/X_train_selected.csv
+    - data/processed/y_train.csv
+    - params.yaml
     outs:
-      - models/knn_model.pkl
+    - models/knn_model.pkl
 
   model_evaluation:
     cmd: python src/model_evaluation.py
     deps:
-      - src/model_evaluation.py
-      - models/knn_model.pkl
-      - data/processed/X_test_selected.csv
-      - data/processed/y_test.csv
-      - params.yaml
+    - src/model_evaluation.py
+    - models/knn_model.pkl
+    - data/processed/X_test_selected.csv
+    - data/processed/y_test.csv
+    - params.yaml
     outs:
-      - reports/metrics.json
+    - reports/metrics.json
